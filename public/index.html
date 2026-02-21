@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Collaborative To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orbit"></div>
+    <div class="top-icon" aria-hidden="true">
+      <img src="/images/plan.svg" alt="" />
+    </div>
+    <header class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Collaborative To-Do (MSCS 632-M20-Residency Project 2026)</p>
+        <h1>Plan together Execute together</h1>
+        <p class="subtitle">Multi-user tasks with shared visibility, categories, and real-time updates.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-value" id="stat-users">0</span>
+          <span class="stat-label">Users</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-tasks">0</span>
+          <span class="stat-label">Tasks</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-completed">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel lift" id="panel-users">
+        <h2>Create User</h2>
+        <form id="user-form">
+          <label class="field">
+            <span>Name</span>
+            <input type="text" name="name" placeholder="e.g., Ava" required />
+          </label>
+          <button type="submit" class="btn primary">Add User</button>
+        </form>
+        <div class="panel-divider"></div>
+        <div class="panel-header">
+          <h3>Team</h3>
+          <span class="muted" id="team-count">0</span>
+        </div>
+        <ul id="user-list" class="user-list"></ul>
+      </section>
+
+      <section class="panel lift" id="panel-task">
+        <h2>Create Task</h2>
+        <form id="task-form">
+          <label class="field">
+            <span>Title</span>
+            <input type="text" name="title" placeholder="Design sprint plan" required />
+          </label>
+          <label class="field">
+            <span>Description</span>
+            <textarea name="description" rows="3" placeholder="Add any context or acceptance criteria"></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Category</span>
+              <input type="text" name="category" placeholder="Work" />
+            </label>
+            <label class="field">
+              <span>Assignee</span>
+              <select name="assigneeId" id="assignee-select"></select>
+            </label>
+          </div>
+          <button type="submit" class="btn primary">Create Task</button>
+        </form>
+      </section>
+
+      <section class="panel lift" id="panel-tasks">
+        <div class="panel-header">
+          <h2>Shared Tasks</h2>
+          <div class="panel-header-actions">
+            <span class="muted" id="task-count">0 tasks</span>
+          </div>
+        </div>
+        <div class="task-filters">
+          <label class="field">
+            <span>Status</span>
+            <select id="filter-status">
+              <option value="">All</option>
+              <option value="todo">To Do</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="filter-category">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>User</span>
+            <select id="filter-user">
+              <option value="">All</option>
+            </select>
+          </label>
+          <button class="btn ghost small" id="filter-reset">Reset Filters</button>
+        </div>
+        <div id="task-list" class="task-grid"></div>
+      </section>
+
+      <section class="panel lift" id="panel-history">
+        <div class="panel-header">
+          <h2>History</h2>
+          <div class="panel-header-actions">
+            <span class="muted" id="history-count">0 deleted</span>
+          </div>
+        </div>
+        <div class="history-filters">
+          <label class="field">
+            <span>Status</span>
+            <select id="history-filter-status">
+              <option value="">All</option>
+              <option value="done">Done</option>
+              <option value="deleted">Deleted</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>User</span>
+            <select id="history-filter-user">
+              <option value="">All</option>
+              <option value="unassigned">Unassigned</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>From</span>
+            <input id="history-filter-from" type="date" />
+          </label>
+          <label class="field">
+            <span>To</span>
+            <input id="history-filter-to" type="date" />
+          </label>
+          <button class="btn ghost small" id="history-filter-reset">Reset</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Developer: Bikram Lamsal, Copyright @2026. All rights reserved.</span>
+    </footer>
+
+    <div id="task-modal" class="modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h3 id="modal-title">Task Details</h3>
+          <button class="btn small ghost" id="modal-close" aria-label="Close">Close</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
